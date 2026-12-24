@@ -55,3 +55,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Local CardDemo checkout, private evaluation data and raw run logs
+/legacy/carddemo/
+/datasets/held-out/
+/runs/
