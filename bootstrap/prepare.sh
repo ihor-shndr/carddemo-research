@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rev=59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e
-target=c6db4dae3cdf983c2b1485a45b9eb0b988d0518d
+target=316ae20625fb899a2ca143e2ca5c77cfce405e65
 w=../repos/carddemo-inputs
 legacy=../repos/aws-mainframe-modernization-carddemo
 test "$(git -C "$legacy" rev-parse HEAD)" = "$rev"

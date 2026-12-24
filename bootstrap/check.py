@@ -42,11 +42,12 @@ def check():
     require((w/'image.id').read_text().strip()==manifest['image'],'Public oracle image changed')
     require(files(w/'samples')==files(Path('datasets/public')), "Public examples changed")
     require(sha(w/'instructions/migration-brief.md')==sha(Path('prompts/migration-brief.md')), "Brief changed")
+    subprocess.run(["git","-C",target,"check-ignore","-q","legacy/carddemo"],check=True)
     require(files(target)==files_initial(), "Target is no longer pristine")
     listed={line.split('  ',1)[1]:line.split('  ',1)[0] for line in (w/'public.sha256').read_text().splitlines()}
     actual={f'{name}/{key}':val for name in ['legacy','runtime','samples','instructions'] for key,val in files(legacy if name=='legacy' else w/name).items()}
     require(actual==listed, "Public inputs changed")
-    for folder,rev in [(legacy,manifest["revision"]),(target,"c6db4dae3cdf983c2b1485a45b9eb0b988d0518d")]:
+    for folder,rev in [(legacy,manifest["revision"]),(target,json.loads(Path("bootstrap/run-template.json").read_text())["target_base"])]:
         require(subprocess.check_output(["git","-C",folder,"rev-parse","HEAD"],text=True).strip()==rev,"Checkout changed")
         subprocess.run(["git","-C",folder,"diff","--quiet","HEAD","--"],check=True)
     for folder in (w,legacy,target):
@@ -64,8 +65,10 @@ def check():
     print('PASS: ten public COBOL runs and two reference comparisons. No agent started.')
 
 def files_initial():
-    text=subprocess.check_output(['git','-C',str(target),'show','c6db4dae3cdf983c2b1485a45b9eb0b988d0518d:README.md'])
-    return {'README.md':hashlib.sha256(text).hexdigest()}
+    rev=json.loads(Path("bootstrap/run-template.json").read_text())["target_base"]
+    return {name:hashlib.sha256(subprocess.check_output(
+        ["git","-C",target,"show",f"{rev}:{name}"])).hexdigest()
+        for name in ("README.md",".gitignore")}
 
 if __name__=="__main__":
     check()

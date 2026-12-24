@@ -1,13 +1,33 @@
 # E1 launch prompt
 
-Paste the following into Claude Code from the target checkout before invoking the plugin.
+Start in the target repository so the plugin writes its analysis and implementation there. From the folder containing `repos/`:
 
-> Read @../carddemo-inputs/instructions/migration-brief.md and @../carddemo-inputs/runtime/README.md. Apply the shared brief throughout the official Code Modernization workflow. Treat ../aws-mainframe-modernization-carddemo and ../carddemo-inputs as read-only. Work only in the current target repository. Use no other implementations, external solutions, research repository or independent tests. The whole application is in scope. Use transform for the port to .NET 10 with PostgreSQL and React/TypeScript. Record the brief and public runner paths in the intent so later sessions can recover them. For now, confirm the scope and wait for my plugin command.
+```bash
+cd repos/carddemo-modernized
+claude --add-dir ../aws-mainframe-modernization-carddemo ../carddemo-inputs
+```
 
-Then invoke the plugin in the same session.
+Paste the entire block below as one message.
 
 ```text
 /code-modernization:modernize carddemo --source ../aws-mainframe-modernization-carddemo
+
+Use ../carddemo-inputs/instructions/migration-brief.md as my answers.
+Goal: transform.
+
+Preserve observable business behavior exactly, including known quirks.
+Deliver one integrated application covering the complete supplied system.
+
+Include the full migration brief verbatim in analysis/carddemo/INTENT.md
+alongside the plugin's standard intent fields.
+
+The local COBOL runner and public samples are in ../carddemo-inputs/runtime
+and ../carddemo-inputs/samples. Read ../carddemo-inputs/runtime/README.md.
+
+Treat the AWS checkout and carddemo-inputs as read-only. Keep all generated
+artifacts in the current target repository.
+Use only the supplied project materials. Ask me only what the brief
+does not answer.
 ```
 
-Choose the different-stack port. Follow the plugin's next-step prompts. Review the source mapping and assessment before continuing. Keep plan approval and any intentional behavior change with the operator.
+Check the intent before preflight. Let the plugin generate its own modernization plan for approval.
