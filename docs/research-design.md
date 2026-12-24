@@ -4,17 +4,17 @@
 
 ## Research question
 
-When Claude Code follows Anthropic’s [Code Modernization Playbook](https://resources.anthropic.com/code-modernization-playbook), how many of its claims of functional equivalence survive an independent check against the original COBOL?
+When Claude Code uses Anthropic’s [Code Modernization plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization), how many of its claims of functional equivalence survive an independent check against the original COBOL?
 
-A team considering a migration needs to know which claims it can reproduce, what the agent’s own tests miss, and how much it costs to resolve the differences. We will keep the agent’s first answer, check it on unseen cases, then measure what changes when the agent receives specific counterexamples.
+A team considering a migration needs to know which claims it can reproduce, what the agent’s own tests miss, and whether feedback resolves the differences. We will keep the agent’s first answer, check it on unseen cases, then measure what changes when the agent receives specific counterexamples.
 
-This is an exploratory study with an initial budget of **one to two person-weeks**. The primary run and its independent audit take priority. If time runs out, report partial delivery, untested components and missing comparisons explicitly.
+This is an exploratory study without a required cost or telemetry setup. The primary run and its independent audit take priority. If time runs out, report partial delivery, untested components and missing comparisons explicitly.
 
 ## Why migrate the whole application?
 
 [AWS CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/tree/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e) combines online card operations, overnight processing and shared financial records. A posting job changes category balances that a later interest job reads. An agent can pass isolated tests for both jobs while handing the wrong state from one to the next.
 
-The initial inventory lists **44 COBOL programs**, including the optional extensions. Of these, 25 are online programs and 19 are batch programs or subprograms. Reconcile the inventory against the pinned revision before the first run. Include copybooks, BMS screen maps, JCL, utilities and data definitions when mapping dependencies.
+The pinned inventory contains **44 COBOL programs**, including the optional extensions. Of these, 25 are online programs and 19 are batch programs or subprograms. Include copybooks, BMS screen maps, JCL, utilities and data definitions when mapping dependencies.
 
 The migration brief covers the entire application. This exercises discovery, risk ranking, decomposition, migration order, integration and the agent’s handling of dependencies it cannot execute locally. Track each source program even when one target service replaces several programs. Count stubs, incomplete features and missing components explicitly.
 
@@ -66,7 +66,7 @@ Use the unmodified upstream checkout and a versioned GnuCOBOL 3.2 environment. K
 | CBIMPORT | 487 | Import exported records | Yes |
 | **Total** | **4,559** | **10 candidates** | **6** |
 
-The initial local feasibility report describes successful runs of CBACT04C, CBTRN02C and CBACT03C. Reproduce those runs at the pinned revision before marking them eligible. Compilation alone leaves execution unconfirmed.
+E1 bootstrap reproduced all ten programs on the pinned source with the documented compatibility layer. The cohort is eligible for the recorded observations. See the [limits](../oracle/README.md) and [operator runbook](E1.md).
 
 ### Compatibility boundaries
 
@@ -84,13 +84,14 @@ The reference is the executable produced by the recorded compiler, options and c
 
 | Run | Agent | Treatment |
 | --- | --- | --- |
-| E1 · primary | Claude Code | Shared brief and a recorded edition of the Playbook. Follow its discovery, risk ranking, planning, incremental migration and self-testing process. |
-| E2 · baseline | Claude Code | Shared brief with standard agent behavior. Keep model and effort aligned with E1. |
+| E1 · primary | Claude Code | Official Code Modernization plugin, transform mode, with the shared brief. Run Claude Code locally. |
+| E2 · baseline | Claude Code | Shared brief without the plugin or guided Playbook stages. Keep model and effort aligned with E1. |
 | E3 · baseline | Codex CLI | Same brief, inputs and constraints. Record any differences in tool access or model settings. |
+| E4 · optional | Claude Code | [Manual Playbook stages](../prompts/E4/stages.md) without the plugin. |
 
-E1 versus E2 estimates the added value of the Playbook on this task. E3 provides context across agents. A run using the [Code Modernization plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization) has its own instructions and verification mechanisms. Give it a separate identifier and pin its version if included. The proposed plugin mode is `transform`.
+E1 versus E2 explores the contribution of the official plugin. E3 provides cross-agent context. E4 separately tests operator-guided use of the [Playbook](https://resources.anthropic.com/code-modernization-playbook). Use clean targets with the same source, shared brief, public fixtures and independent checks. Leave unrun comparisons open.
 
-Use fresh workspaces and the same source, public fixtures, budget policy and independent checks. If three full migrations exceed the budget, either rerun all compared variants on one common subset or leave the comparison open. Report a reduced-scope study separately.
+E1 does not require cost tracking. Report H4 recovery independently. The H4 cost threshold and H5 remain unevaluated without comparable cost evidence.
 
 ## Independent evidence
 
@@ -119,7 +120,7 @@ Track harness defects, adapter mistakes and reference incompatibilities separate
 - **[FORGE](https://github.com/ltoscano/forge-carddemo-cobol-to-java)** reports 44 migrated programs. Its [adversarial review](https://github.com/ltoscano/forge-carddemo-cobol-to-java/blob/main/adversarial-review/REPORT.md) distinguishes nine executable references from 35 programs assessed by reading the source. On eight sampled programs, parity tests caught three of 24 deliberate breaks. Those selected faults differ from the population generated by an automated mutation tool.
 - The FORGE [reference report](https://github.com/ltoscano/forge-carddemo-cobol-to-java/blob/main/references/REPORT.md), [test report](https://github.com/ltoscano/forge-carddemo-cobol-to-java/blob/main/tests/REPORT.md), [decision log](https://github.com/ltoscano/forge-carddemo-cobol-to-java/blob/main/decision-log.md) and [cost breakdown](https://github.com/ltoscano/forge-carddemo-cobol-to-java/blob/main/totals.md) inform the setup. Record provenance and license terms for any reused infrastructure. Keep prior ports outside the migration workspace.
 
-This study pairs each agent claim with an external verdict, the strength of the agent’s tests, repair outcomes and cost. Prior Java projects provide context. Differences in runtime, scope and test data prevent a direct ranking.
+This study pairs each agent claim with an external verdict, the strength of the agent’s tests, and repair outcomes. Prior Java projects provide context. Differences in runtime, scope and test data prevent a direct ranking.
 
 ## Limits and decisions
 
@@ -128,10 +129,10 @@ With ten eligible programs, one program moves a rate by ten percentage points. S
 | Decision | Status |
 | --- | --- |
 | D1–D5 | Agreed. Full application, .NET, callable batch operations, separate verification scope and GnuCOBOL reference. |
-| D6–D7 | Compare the planned protocols and isolate the evaluator. Record any baseline omitted for budget reasons. |
+| D6–D7 | Compare the planned protocols and isolate the evaluator. Label any omitted baseline. |
 | D8–D12 | Working defaults. React, PostgreSQL, Stryker.NET, ten reference candidates and a clean upstream checkout. Confirm tools and cohort before launch. |
 | D13 | Open. If implemented, report ten synthetic COBOL traps as a separate benchmark. |
 | D14 | Allow up to two repair rounds. |
 | D15 | Open. Review candidate FORGE components before reuse. |
 
-Before launch, record the Playbook edition, plugin treatment if any, UI fidelity, acceptable substitutions for optional integrations, approved behavior changes, permitted reference patches, time and token limits, human intervention rules and shared-cost allocation. The [protocol](experiment-protocol.md) defines the run order and measurements.
+The [E1 runbook](E1.md) defines the primary treatment. Follow the shared UI intent and document any approved substitutions or behavior changes. The [protocol](experiment-protocol.md) defines scoring and recovery.

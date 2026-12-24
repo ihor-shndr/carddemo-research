@@ -4,7 +4,7 @@ How often does Claude Code’s claim that a migrated program behaves like the or
 
 Case 13 studies a migration of [AWS CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/tree/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e) to .NET 10, React and PostgreSQL. The migration covers the full application. The primary audit starts with ten batch candidates and compares their behavior with a reproducible GnuCOBOL reference.
 
-**Status** · Research design and run preparation. The next step is to reproduce the local Docker reference runs and confirm which programs qualify for comparison.
+**Status** · E1 uses the official Anthropic Code Modernization plugin from local Claude Code in transform mode. Ten batch programs ran reproducibly. No migration has started. See the [E1 runbook](docs/E1.md) and [oracle](oracle/README.md).
 
 | Document | Audience | Purpose |
 | --- | --- | --- |
@@ -14,4 +14,4 @@ Case 13 studies a migration of [AWS CardDemo](https://github.com/aws-samples/aws
 
 Start with the [reference setup](docs/experiment-protocol.md#1-establish-the-reference). Prepare independent cases before migration and build the .NET adapter once the target interfaces exist. Freeze the first implementation and agent claims before sharing any discrepancies.
 
-Run each migration in a separate workspace. Copy the brief there along with the permitted source and public fixtures. Keep private test cases and raw session logs outside the agent’s workspace and out of this public repository.
+Start Claude Code in `../repos/carddemo-modernized` with the [E1 instructions](docs/E1.md#start-on-the-prepared-machine). Docker runs the reference and target services. Keep this research repository outside the agent’s working directories. Use fresh targets for later runs. Keep hidden cases and raw logs out of this public repository.

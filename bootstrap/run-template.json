@@ -1,0 +1,14 @@
+{
+  "run": "E1",
+  "status": "PREPARED",
+  "source": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+  "target_base": "c6db4dae3cdf983c2b1485a45b9eb0b988d0518d",
+  "agent": "Claude Code (host)",
+  "plugin": "code-modernization@claude-plugins-official",
+  "plugin_version_at_setup": "1.2.0",
+  "mode": "transform",
+  "approved_behavior_changes": [],
+  "initial_target_commit": null,
+  "agent_evidence": [],
+  "human_decisions": []
+}

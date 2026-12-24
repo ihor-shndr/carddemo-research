@@ -1,0 +1,5 @@
+datasets/public/** -text -diff
+oracle/reference/** -text -diff
+oracle/helpers/*.cbl -text
+*.sh text eol=lf
+oracle/patches/*.diff -whitespace

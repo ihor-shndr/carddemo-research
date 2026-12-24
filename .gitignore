@@ -60,3 +60,8 @@ nunit-*.xml
 /legacy/carddemo/
 /datasets/held-out/
 /runs/
+
+.DS_Store
+/oracle/runs/
+/experiments/local/
+__pycache__/
